@@ -1,0 +1,325 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────
+   VTF Redzone Classic — Local Font Faces
+   ────────────────────────────────────── */
+@font-face {
+  font-family: "VTF Redzone Classic";
+  src: url("/fonts/vtf-redzone/VTFRedzone-Classic.woff2") format("woff2"),
+    url("/fonts/vtf-redzone/VTFRedzone-Classic.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "VTF Redzone Classic";
+  src: url("/fonts/vtf-redzone/VTFRedzone-ClassicOblique.woff2") format("woff2"),
+    url("/fonts/vtf-redzone/VTFRedzone-ClassicOblique.woff") format("woff");
+  font-weight: 400;
+  font-style: oblique;
+  font-display: swap;
+}
+
+/* ──────────────────────────────────────
+   Design Tokens — HK Academy Palette
+   Colors from existing Framer site + PRD inspiration
+   ────────────────────────────────────── */
+:root {
+  /* Core surfaces */
+  --background: #181717;
+  --background-secondary: #1e1d1c;
+  --background-light: #F4F1EC;
+  --foreground: #e8e4e3;
+  --foreground-muted: rgba(232, 228, 227, 0.82);
+
+  /* Brand colors — warm bone white replaces the mint accent */
+  --brand-primary: #181717;
+  --brand-accent: #ede6d8;
+  --brand-accent-20: rgba(237, 230, 216, 0.2);
+  --brand-accent-70: rgba(237, 230, 216, 0.7);
+  --brand-cta: #a62c2b;
+  --brand-cta-hover: #ede6d8;
+  --brand-cta-hover-text: #1a1413;
+
+  /* Surfaces */
+  --card: #252525;
+  --card-elevated: rgba(255, 255, 255, 0.05);
+  --border-subtle: rgba(237, 230, 216, 0.18);
+  --border-strong: rgba(237, 230, 216, 0.28);
+
+  /* Shadows */
+  --shadow-subtle: 0px 0.6px 1.57px -1.5px rgba(0, 0, 0, 0.17),
+    0px 2.29px 5.95px -3px rgba(0, 0, 0, 0.14),
+    0px 10px 26px -4.5px rgba(0, 0, 0, 0.02);
+  --shadow-premium: rgba(14, 18, 27, 0.04) 0px 0px 0px 1px,
+    rgba(14, 18, 27, 0.04) 0px 1px 1px -0.5px,
+    rgba(14, 18, 27, 0.05) 0px 3px 6px -1px,
+    rgba(14, 18, 27, 0.06) 0px 8px 16px -4px,
+    rgba(14, 18, 27, 0.08) 0px 16px 32px -8px;
+  --shadow-floating: rgba(15, 23, 42, 0.06) 0px 1px 1px,
+    rgba(15, 23, 42, 0.08) 0px 8px 24px -6px,
+    rgba(15, 23, 42, 0.12) 0px 20px 48px -12px;
+  --shadow-showcase: rgba(15, 23, 42, 0.06) 0px 0px 0px 1px,
+    rgba(15, 23, 42, 0.08) 0px 12px 32px -8px,
+    rgba(15, 23, 42, 0.12) 0px 24px 64px -16px;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 30px;
+  --radius-full: 9999px;
+
+  /* Layout */
+  --max-page: 1440px;
+  --max-text: 48rem;
+  --max-reading: 38rem;
+}
+
+/* ──────────────────────────────────────
+   Tailwind Theme Extension
+   ────────────────────────────────────── */
+@theme inline {
+  --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-accent-20: var(--brand-accent-20);
+  --color-brand-accent-70: var(--brand-accent-70);
+  --color-brand-cta: var(--brand-cta);
+  --color-brand-cta-hover: var(--brand-cta-hover);
+  --color-card: var(--card);
+  --color-card-elevated: var(--card-elevated);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+
+  --font-display: "VTF Redzone Classic", sans-serif;
+  --font-body: var(--font-manrope);
+}
+
+/* ──────────────────────────────────────
+   Base Styles
+   ────────────────────────────────────── */
+html {
+  scroll-behavior: auto;
+  scroll-padding-top: 96px;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Selection */
+::selection {
+  background: rgba(237, 230, 216, 0.25);
+  color: #fff;
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 2px;
+}
+
+/* ──────────────────────────────────────
+   Text Animation Keyframes
+   ────────────────────────────────────── */
+@keyframes blur-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-bg-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes caret-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.animate-caret {
+  animation: caret-blink 0.75s step-end infinite;
+}
+
+@keyframes stage-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes stage-icon-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translateY(6px);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes stage-num-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.player-card-click-cue__icon {
+  animation: click-cue-pulse 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes click-cue-pulse {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 0 0 0 rgba(166, 44, 43, 0.38);
+  }
+  45% {
+    transform: translateY(-1px) scale(1.04);
+    box-shadow: 0 0 0 7px rgba(166, 44, 43, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [style*="stage-spin"],
+  [style*="stage-icon-in"],
+  [style*="stage-num-in"],
+  .player-card-click-cue__icon {
+    animation: none !important;
+  }
+}
+
+@keyframes reveal-zoom-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.08);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+/* ──────────────────────────────────────
+   Utility Classes
+   ────────────────────────────────────── */
+.animate-blur-in-up {
+  animation: blur-in-up 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-bg {
+  animation: hero-bg-in 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-reveal-zoom {
+  animation: reveal-zoom-in 0.82s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.section-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--max-page);
+  padding-inline: 1.5rem;
+}
+
+.eyebrow-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--brand-cta);
+}
+
+.eyebrow-label::before {
+  content: "";
+  display: block;
+  width: 2rem;
+  height: 1px;
+  flex-shrink: 0;
+  background: currentColor;
+  opacity: 0.95;
+}
+
+.eyebrow-label--hero {
+  color: var(--foreground);
+}
+
+@media (min-width: 768px) {
+  .section-container {
+    padding-inline: 2rem;
+  }
+
+  .eyebrow-label {
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .section-container {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-blur-in-up,
+  .animate-hero-bg,
+  .animate-reveal-zoom {
+    animation: fade-in 0.3s ease both;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

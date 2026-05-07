@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/astuces/layout,_N_T_/astuces/from-play-to-progress/layout,_N_T_/astuces/from-play-to-progress/page,_N_T_/astuces/from-play-to-progress"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/astuces/from-play-to-progress/__PAGE__",
+    "/astuces/from-play-to-progress",
+    "/astuces",
+    "/_index",
+    "/_head"
+  ]
+}

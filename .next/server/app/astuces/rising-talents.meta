@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/astuces/layout,_N_T_/astuces/rising-talents/layout,_N_T_/astuces/rising-talents/page,_N_T_/astuces/rising-talents"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/astuces/rising-talents/__PAGE__",
+    "/astuces/rising-talents",
+    "/astuces",
+    "/_index",
+    "/_head"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/academie/page": "/academie",
+  "/apple-icon.png/route": "/apple-icon.png",
+  "/astuces/from-play-to-progress/page": "/astuces/from-play-to-progress",
+  "/astuces/goalkeepers-of-tomorrow/page": "/astuces/goalkeepers-of-tomorrow",
+  "/astuces/page": "/astuces",
+  "/astuces/rising-talents/page": "/astuces/rising-talents",
+  "/confidentialite/page": "/confidentialite",
+  "/contact/page": "/contact",
+  "/icon.png/route": "/icon.png",
+  "/manifest.webmanifest/route": "/manifest.webmanifest",
+  "/mentions-legales/page": "/mentions-legales",
+  "/notre-staff/page": "/notre-staff",
+  "/page": "/",
+  "/robots.txt/route": "/robots.txt",
+  "/services/page": "/services",
+  "/sitemap.xml/route": "/sitemap.xml",
+  "/training/page": "/training"
+}

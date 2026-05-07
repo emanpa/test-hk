@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/astuces/layout,_N_T_/astuces/goalkeepers-of-tomorrow/layout,_N_T_/astuces/goalkeepers-of-tomorrow/page,_N_T_/astuces/goalkeepers-of-tomorrow"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/astuces/goalkeepers-of-tomorrow/__PAGE__",
+    "/astuces/goalkeepers-of-tomorrow",
+    "/astuces",
+    "/_index",
+    "/_head"
+  ]
+}
